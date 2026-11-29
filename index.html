@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{backgrou
 <div class="field"><label for="qYear">GATE year (if PYQ)</label><input id="qYear" inputmode="numeric" placeholder="e.g. 2024"></div>
 <div class="field"><label for="qSession">Session / question no. (if known)</label><input id="qSession" placeholder="e.g. CS Set 1, Q. 32"></div>
 </div><div class="modalactions"><button type="button" class="btn" id="cancelBtn">Cancel</button><button class="btn primary" type="submit">Save question</button></div></form></div></div>
-<div class="modalback" id="authBack"><div class="modal"><div class="modalhead"><h2>QuiZ cloud account</h2><button class="close" id="closeAuth">×</button></div><p class="help">Create an account or sign in to keep your questions and bookmarks synced across devices.</p><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div><div class="modalactions"><button type="button" class="btn" id="signOutBtn" style="display:none">Sign out</button><button type="button" class="btn" id="signInBtn">Sign in</button><button type="submit" class="btn primary" id="signUpBtn">Create account</button></div></form><p class="help" id="authMessage"></p></div></div>
+<div class="modalback" id="authBack"><div class="modal"><div class="modalhead"><h2>QuiZ cloud account</h2><button class="close" id="closeAuth">×</button></div><p class="help">Use a username and password. No email address is required.</p><form id="authForm"><div class="field"><label for="authUsername">Username</label><input id="authUsername" type="text" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Choose a username"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div><div class="modalactions"><button type="button" class="btn" id="signOutBtn" style="display:none">Sign out</button><button type="button" class="btn" id="signInBtn">Sign in</button><button type="submit" class="btn primary" id="signUpBtn">Create account</button></div></form><p class="help" id="authMessage"></p></div></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -157,17 +157,21 @@ async function refreshAuth(){
  setCloudStatus(currentUser?'Signed in · '+currentUser.email:'Cloud storage · Sign in to sync across devices');
 }
 async function signIn(){
- const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ const username=document.getElementById('authUsername').value.trim().toLowerCase(),password=document.getElementById('authPassword').value;
+ if(!/^[a-z0-9_]{3,24}$/.test(username))throw new Error('Use 3–24 characters: letters, numbers or underscore.');
+ const email=username+'@users.quiz-gate-cse.invalid';
  const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
  await refreshAuth();closeAuth();toast('Signed in successfully');await cloudSync();
 }
 document.getElementById('signInBtn').onclick=async e=>{e.preventDefault();try{await signIn()}catch(err){document.getElementById('authMessage').textContent=err.message}};
 document.getElementById('authForm').onsubmit=async e=>{
- e.preventDefault();const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
- const {data,error}=await supabaseClient.auth.signUp({email,password});
+ e.preventDefault();const username=document.getElementById('authUsername').value.trim().toLowerCase(),password=document.getElementById('authPassword').value;
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){document.getElementById('authMessage').textContent='Use 3–24 characters: letters, numbers or underscore.';return}
+ const email=username+'@users.quiz-gate-cse.invalid';
+ const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});
  if(error){document.getElementById('authMessage').textContent=error.message;return}
  if(data.session){await refreshAuth();closeAuth();toast('Account created');await cloudSync()}
- else document.getElementById('authMessage').textContent='Account created. Check your email to confirm it, then sign in.';
+ else document.getElementById('authMessage').textContent='Account created. Sign in with your username and password. If confirmation is still required, disable email confirmations in Supabase Authentication settings first.';
 };
 document.getElementById('signOutBtn').onclick=async()=>{await supabaseClient.auth.signOut();currentUser=null;await refreshAuth();closeAuth();toast('Signed out')};
 function cloudRow(q){if(!q.id||!/^\w{8}-/.test(q.id))q.id=crypto.randomUUID();return {id:q.id,user_id:currentUser.id,question_type:q.type,subject:q.subject||'Other',question_text:q.question,options:q.options||[],correct_answer:q.answer,explanation:q.explanation||'',source:q.source||'Practice',difficulty:q.difficulty||'Medium',gate_year:q.year||null,session_reference:q.session||null,is_bookmarked:!!q.bookmarked,created_at:q.createdAt||new Date().toISOString(),updated_at:new Date().toISOString()}}
