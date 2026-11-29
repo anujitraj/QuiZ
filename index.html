@@ -15,7 +15,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{backgrou
 <body>
 <header class="topbar"><div class="brand"><div class="logo">Q</div><span>QuiZ</span></div><div class="topnote">GATE CSE practice workspace · Your progress stays in this browser</div></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Your personal study space</div><h1>Practice smarter. Save what matters.</h1><p>Keep your GATE CSE questions, solutions and bookmarks organised in one place.</p></div><div class="actions"><button class="btn" id="exportBtn">Export questions</button><button class="btn primary" id="addBtn">＋ Add question</button></div></section>
+<section class="hero"><div><div class="eyebrow">Your personal study space</div><h1>Practice smarter. Save what matters.</h1><p>Keep your GATE CSE questions, solutions and bookmarks organised in one place.</p></div><div class="actions"><button class="btn" id="importBtn">⇧ Import quiz</button><input id="importFile" type="file" accept=".json,application/json" hidden><button class="btn" id="exportBtn">Export questions</button><button class="btn primary" id="addBtn">＋ Add question</button></div></section>
 <section class="stats"><div class="stat"><small>Total questions</small><strong id="totalStat">0</strong></div><div class="stat"><small>Bookmarked</small><strong class="accent" id="savedStat">0</strong></div><div class="stat"><small>MCQ / MSQ</small><strong id="choiceStat">0</strong></div><div class="stat"><small>NAT</small><strong id="natStat">0</strong></div></section>
 <div class="layout">
 <aside class="sidebar"><div class="side-title">Question library</div><button class="navbtn active" data-view="all">All questions <span class="count" id="allCount">0</span></button><button class="navbtn" data-view="bookmarks">♥ My Bookmarks <span class="count" id="bookmarkCount">0</span></button><div class="side-divider"></div><div class="side-title">Question type</div><button class="navbtn" data-type="MCQ">MCQ</button><button class="navbtn" data-type="MSQ">MSQ</button><button class="navbtn" data-type="NAT">NAT</button><div class="side-divider"></div><p class="tip">Tip: Use the heart on any question to save it. Bookmarks remain available after closing or reopening this browser.</p></aside>
@@ -81,7 +81,34 @@ document.getElementById('questionForm').addEventListener('submit',e=>{
 );
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view){view=b.dataset.view;typeFilter=''}else if(b.dataset.type){typeFilter=typeFilter===b.dataset.type?'':b.dataset.type;view='all'}document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}));
 ['search','subjectFilter','sourceFilter'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
-document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(questions,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quiz-questions-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Question backup exported')};
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({format:'quiz-import-v1',exportedAt:new Date().toISOString(),questions},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quiz-questions-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Question backup exported')};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  const incoming=Array.isArray(data)?data:(Array.isArray(data.questions)?data.questions:null);
+  if(!incoming)throw new Error('The JSON must contain a questions array.');
+  const clean=incoming.map((raw,index)=>{
+   const q=raw||{};
+   const type=String(q.type||q.questionType||'MCQ').toUpperCase();
+   if(!['MCQ','MSQ','NAT'].includes(type))throw new Error('Question '+(index+1)+': type must be MCQ, MSQ or NAT.');
+   const options=Array.isArray(q.options)?q.options.map(o=>typeof o==='string'?o:String(o.label??o.text??o.value??'')).filter(Boolean):[];
+   const answerRaw=q.answer??q.correctAnswer??q.correct_answer??q.correctValues??q.correct_values??'';
+   const answer=Array.isArray(answerRaw)?answerRaw.join(', '):String(answerRaw);
+   const question=String(q.question??q.text??q.prompt??'').trim();
+   if(!question||!answer)throw new Error('Question '+(index+1)+': question text and correct answer are required.');
+   if(type!=='NAT'&&options.length<2)throw new Error('Question '+(index+1)+': MCQ/MSQ needs at least two options.');
+   return {id:String(q.id||('import-'+Date.now()+'-'+index)),type,subject:String(q.subject||q.topic||'Other'),question,options,answer,explanation:String(q.explanation??q.solution??q.feedback??''),source:String(q.source||'Practice').toLowerCase().includes('pyq')?'PYQ':'Practice',difficulty:String(q.difficulty||'Medium'),year:String(q.year??q.gateYear??q.gate_year??''),session:String(q.session??q.questionNo??q.question_number??''),bookmarked:Boolean(q.bookmarked),createdAt:q.createdAt||q.created_at||new Date().toISOString()};
+  });
+  const existing=new Set(questions.map(q=>q.id));
+  const fresh=clean.filter(q=>!existing.has(q.id));
+  if(!fresh.length){toast('No new questions to import');return}
+  if(!confirm('Import '+fresh.length+' new question(s)? Existing questions with matching IDs will be skipped.'))return;
+  questions=[...fresh,...questions];persist();toast('Imported '+fresh.length+' question(s) successfully');
+ }catch(err){alert('Could not import quiz: '+err.message)}
+ finally{e.target.value=''}
+});
 render();
 </script>
 </body></html>
