@@ -15,7 +15,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{backgrou
 <body>
 <header class="topbar"><div class="brand"><div class="logo">Q</div><span>QuiZ</span></div><div class="topnote">GATE CSE practice workspace · Your progress stays in this browser</div></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Your personal study space</div><h1>Practice smarter. Save what matters.</h1><p>Keep your GATE CSE questions, solutions and bookmarks organised in one place.</p></div><div class="actions"><button class="btn" id="importBtn">⇧ Import quiz</button><input id="importFile" type="file" accept=".json,application/json" hidden><button class="btn" id="exportBtn">Export questions</button><button class="btn primary" id="addBtn">＋ Add question</button></div></section>
+<section class="hero"><div><div class="eyebrow">Your personal study space</div><h1>Practice smarter. Save what matters.</h1><p>Keep your GATE CSE questions, solutions and bookmarks organised in one place.</p></div><div class="actions"><button class="btn primary" id="syncChatGPTBtn">↻ Sync ChatGPT</button><button class="btn" id="importBtn">⇧ Import file</button><input id="importFile" type="file" accept=".json,application/json" hidden><button class="btn" id="exportBtn">Export questions</button><button class="btn" id="addBtn">＋ Add question</button></div></section>
 <section class="stats"><div class="stat"><small>Total questions</small><strong id="totalStat">0</strong></div><div class="stat"><small>Bookmarked</small><strong class="accent" id="savedStat">0</strong></div><div class="stat"><small>MCQ / MSQ</small><strong id="choiceStat">0</strong></div><div class="stat"><small>NAT</small><strong id="natStat">0</strong></div></section>
 <div class="layout">
 <aside class="sidebar"><div class="side-title">Question library</div><button class="navbtn active" data-view="all">All questions <span class="count" id="allCount">0</span></button><button class="navbtn" data-view="bookmarks">♥ My Bookmarks <span class="count" id="bookmarkCount">0</span></button><div class="side-divider"></div><div class="side-title">Question type</div><button class="navbtn" data-type="MCQ">MCQ</button><button class="navbtn" data-type="MSQ">MSQ</button><button class="navbtn" data-type="NAT">NAT</button><div class="side-divider"></div><p class="tip">Tip: Use the heart on any question to save it. Bookmarks remain available after closing or reopening this browser.</p></aside>
@@ -82,6 +82,34 @@ document.getElementById('questionForm').addEventListener('submit',e=>{
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view){view=b.dataset.view;typeFilter=''}else if(b.dataset.type){typeFilter=typeFilter===b.dataset.type?'':b.dataset.type;view='all'}document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}));
 ['search','subjectFilter','sourceFilter'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
 document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({format:'quiz-import-v1',exportedAt:new Date().toISOString(),questions},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quiz-questions-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Question backup exported')};
+async function syncChatGPT(showMessage=true){
+ const btn=document.getElementById('syncChatGPTBtn');
+ if(btn){btn.disabled=true;btn.textContent='Syncing…'}
+ try{
+  const response=await fetch('./questions.json?cache='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Could not reach the shared quiz feed ('+response.status+').');
+  const payload=await response.json();
+  if(payload.format!=='quiz-chatgpt-sync-v1'||!Array.isArray(payload.questions))throw new Error('The shared quiz feed has an unexpected format.');
+  const localById=new Map(questions.map(q=>[q.id,q]));
+  let added=0,updated=0;
+  for(const remote of payload.questions){
+   if(!remote||!remote.id||!remote.question)continue;
+   const local=localById.get(String(remote.id));
+   if(local){
+    const merged={...remote,...local,bookmarked:Boolean(local.bookmarked||remote.bookmarked)};
+    Object.assign(local,merged);updated++;
+   }else{
+    const fresh={...remote,id:String(remote.id),bookmarked:Boolean(remote.bookmarked),createdAt:remote.createdAt||new Date().toISOString()};
+    questions.unshift(fresh);localById.set(fresh.id,fresh);added++;
+   }
+  }
+  localStorage.setItem(KEY,JSON.stringify(questions));render();
+  const stamp=payload.updatedAt?new Date(payload.updatedAt).toLocaleString():'latest';
+  if(showMessage)toast('Synced '+added+' new question(s) · feed updated '+stamp);
+ }catch(err){if(showMessage)alert('ChatGPT sync failed: '+err.message)}
+ finally{if(btn){btn.disabled=false;btn.textContent='↻ Sync ChatGPT'}}
+}
+document.getElementById('syncChatGPTBtn').onclick=()=>syncChatGPT(true);
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').addEventListener('change',async e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
@@ -110,5 +138,6 @@ document.getElementById('importFile').addEventListener('change',async e=>{
  finally{e.target.value=''}
 });
 render();
+syncChatGPT(false);
 </script>
 </body></html>
