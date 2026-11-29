@@ -36,7 +36,12 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{backgrou
 </div><div class="modalactions"><button type="button" class="btn" id="cancelBtn">Cancel</button><button class="btn primary" type="submit">Save question</button></div></form></div></div>
 <div class="modalback" id="authBack"><div class="modal"><div class="modalhead"><h2>QuiZ cloud account</h2><button class="close" id="closeAuth">×</button></div><p class="help">Create an account or sign in to keep your questions and bookmarks synced across devices.</p><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div><div class="modalactions"><button type="button" class="btn" id="signOutBtn" style="display:none">Sign out</button><button type="button" class="btn" id="signInBtn">Sign in</button><button type="submit" class="btn primary" id="signUpBtn">Create account</button></div></form><p class="help" id="authMessage"></p></div></div>
 <div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL='https://doofrszhemorybfvhmhd.supabase.co';
+const SUPABASE_KEY='sb_publishable_0jRUq3hVoi0W03gnNf_hcg_YHDUhIje';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
 const KEY='quiz-gate-cse-v1';
 let questions=load();
 let view='all', typeFilter='', reveal=new Set();
@@ -138,7 +143,48 @@ document.getElementById('importFile').addEventListener('change',async e=>{
  }catch(err){alert('Could not import quiz: '+err.message)}
  finally{e.target.value=''}
 });
+
+function openAuth(){document.getElementById('authBack').classList.add('show')}
+function closeAuth(){document.getElementById('authBack').classList.remove('show')}
+document.getElementById('authBtn').onclick=openAuth;
+document.getElementById('closeAuth').onclick=closeAuth;
+document.getElementById('authBack').addEventListener('click',e=>{if(e.target.id==='authBack')closeAuth()});
+function setCloudStatus(t){document.getElementById('cloudStatus').textContent=t}
+async function refreshAuth(){
+ const {data}=await supabaseClient.auth.getSession();currentUser=data.session?.user||null;
+ document.getElementById('authBtn').textContent=currentUser?'Account: '+currentUser.email:'Sign in / Create account';
+ document.getElementById('signOutBtn').style.display=currentUser?'inline-block':'none';
+ setCloudStatus(currentUser?'Signed in · '+currentUser.email:'Cloud storage · Sign in to sync across devices');
+}
+async function signIn(){
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
+ await refreshAuth();closeAuth();toast('Signed in successfully');await cloudSync();
+}
+document.getElementById('signInBtn').onclick=async e=>{e.preventDefault();try{await signIn()}catch(err){document.getElementById('authMessage').textContent=err.message}};
+document.getElementById('authForm').onsubmit=async e=>{
+ e.preventDefault();const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ const {data,error}=await supabaseClient.auth.signUp({email,password});
+ if(error){document.getElementById('authMessage').textContent=error.message;return}
+ if(data.session){await refreshAuth();closeAuth();toast('Account created');await cloudSync()}
+ else document.getElementById('authMessage').textContent='Account created. Check your email to confirm it, then sign in.';
+};
+document.getElementById('signOutBtn').onclick=async()=>{await supabaseClient.auth.signOut();currentUser=null;await refreshAuth();closeAuth();toast('Signed out')};
+function cloudRow(q){if(!q.id||!/^\w{8}-/.test(q.id))q.id=crypto.randomUUID();return {id:q.id,user_id:currentUser.id,question_type:q.type,subject:q.subject||'Other',question_text:q.question,options:q.options||[],correct_answer:q.answer,explanation:q.explanation||'',source:q.source||'Practice',difficulty:q.difficulty||'Medium',gate_year:q.year||null,session_reference:q.session||null,is_bookmarked:!!q.bookmarked,created_at:q.createdAt||new Date().toISOString(),updated_at:new Date().toISOString()}}
+function localRow(r){return {id:r.id,type:r.question_type,subject:r.subject,question:r.question_text,options:r.options||[],answer:r.correct_answer,explanation:r.explanation||'',source:r.source,difficulty:r.difficulty,year:r.gate_year||'',session:r.session_reference||'',bookmarked:!!r.is_bookmarked,createdAt:r.created_at}}
+async function cloudSync(){
+ if(!currentUser){openAuth();return}const b=document.getElementById('cloudSyncBtn');b.disabled=true;b.textContent='Syncing…';
+ try{const rows=questions.map(cloudRow);if(rows.length){const up=await supabaseClient.from('questions').upsert(rows,{onConflict:'id'});if(up.error)throw up.error}
+ const got=await supabaseClient.from('questions').select('*').order('created_at',{ascending:false});if(got.error)throw got.error;
+ const map=new Map(questions.map(q=>[q.id,q]));for(const r of got.data){const q=localRow(r);if(map.has(q.id))Object.assign(map.get(q.id),q);else questions.push(q)}
+ localStorage.setItem(KEY,JSON.stringify(questions));render();toast('Cloud sync complete');
+ }catch(err){alert('Cloud sync failed: '+err.message)}finally{b.disabled=false;b.textContent='☁ Sync cloud'}
+}
+document.getElementById('cloudSyncBtn').onclick=cloudSync;
+supabaseClient.auth.onAuthStateChange(()=>{refreshAuth()});
+
 render();
+refreshAuth();
 syncChatGPT(false);
 </script>
 </body></html>
