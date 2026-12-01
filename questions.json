@@ -1,6 +1,6 @@
 {
   "format": "quiz-chatgpt-sync-v1",
-  "updatedAt": "2026-11-29T09:40:00.000Z",
+  "updatedAt": "2026-12-01T04:25:00.000Z",
   "questions": [
     {
       "id": "day3-attempt-q1",
@@ -106,6 +106,42 @@
       "session": "Day 3 · question 7 · PYQ provenance unverified",
       "bookmarked": true,
       "createdAt": "2026-11-29T09:40:00.000Z"
+    },
+    {
+      "id": "nat-2026-12-01-q1",
+      "type": "NAT",
+      "subject": "Discrete Mathematics",
+      "question": "Let R be the set of all binary relations on A = {1, 2, 3}. A relation is chosen uniformly at random from R. What is the probability that the chosen relation is reflexive? Round your answer to 3 decimal places.",
+      "options": [],
+      "answer": "0.125",
+      "explanation": "There are 3 × 3 = 9 ordered pairs in A × A, so the total number of binary relations is 2^9 = 512. For a relation to be reflexive, (1,1), (2,2), and (3,3) must all be included. The other 6 ordered pairs can each be either included or excluded independently, giving 2^6 = 64 reflexive relations. Therefore, the probability is 64/512 = 1/8 = 0.125. User response: 0.125 (correct).",
+      "source": "PYQ",
+      "difficulty": "Moderate",
+      "year": "2020",
+      "session": "GATE 2020 CS, Question 27; session not independently confirmed",
+      "bookmarked": false,
+      "createdAt": "2026-12-01T04:25:00.000Z",
+      "marks": 1,
+      "userResponse": "0.125",
+      "marksAwarded": 1
+    },
+    {
+      "id": "nat-2026-12-01-q2",
+      "type": "NAT",
+      "subject": "Computer Networks",
+      "question": "A browser requests a web page from a server. The browser cache is initially empty, the browser uses non-persistent HTTP, and the page contains one HTML/text object and five very small images. What is the minimum number of TCP connections required to display the complete page?",
+      "options": [],
+      "answer": "6",
+      "explanation": "With non-persistent HTTP, a separate TCP connection is established for each requested object and closed after that object is transferred. The page has 1 HTML/text object + 5 image objects = 6 objects. Therefore, 6 separate TCP connections are required. User response: 2 (incorrect).",
+      "source": "PYQ",
+      "difficulty": "Easy–Moderate",
+      "year": "2020",
+      "session": "GATE 2020 CS, Question 35; session not independently confirmed",
+      "bookmarked": false,
+      "createdAt": "2026-12-01T04:25:00.000Z",
+      "marks": 1,
+      "userResponse": "2",
+      "marksAwarded": 0
     }
   ]
 }
