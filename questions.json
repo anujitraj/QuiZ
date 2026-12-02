@@ -1,6 +1,6 @@
 {
   "format": "quiz-chatgpt-sync-v1",
-  "updatedAt": "2026-12-01T04:25:00.000Z",
+  "updatedAt": "2026-12-02T04:30:00.000Z",
   "questions": [
     {
       "id": "day3-attempt-q1",
@@ -141,6 +141,167 @@
       "createdAt": "2026-12-01T04:25:00.000Z",
       "marks": 1,
       "userResponse": "2",
+      "marksAwarded": 0
+    },
+    {
+      "id": "quiz-orbit-2026-12-02-q1",
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "question": "GATE 2021 CS Set 1, Q3. Consider f₁ = 10ⁿ, f₂ = n^(log n), and f₃ = n^(√n). Which option arranges these functions in increasing order of asymptotic growth rate?",
+      "options": [
+        "(A) f₃, f₂, f₁",
+        "(B) f₂, f₁, f₃",
+        "(C) f₁, f₂, f₃",
+        "(D) f₂, f₃, f₁"
+      ],
+      "answer": "(D) f₂, f₃, f₁",
+      "explanation": "Step 1: Compare the functions by taking logarithms (base 2). log f₁ = n log 10 = Θ(n); log f₂ = (log n)²; log f₃ = √n log n. Step 2: As n grows, (log n)² = o(√n log n), because log n/√n → 0. Also √n log n = o(n), for the same reason. Since logarithm is increasing, the original functions have the same order: f₂ < f₃ < f₁. Therefore option D is correct. Option A reverses f₂ and f₃; option B places the exponential f₁ below f₃; option C incorrectly places f₁ as the smallest. Remember: n^(log n) is super-polynomial but sub-exponential; do not simply call it a polynomial.",
+      "source": "PYQ",
+      "difficulty": "Moderate",
+      "year": "2021",
+      "session": "CS Set 1 · Q3 · official final answer key",
+      "bookmarked": false,
+      "createdAt": "2026-12-02T04:30:00.000Z",
+      "marks": 1,
+      "userResponse": "f₂, f₃, f₁",
+      "marksAwarded": 1
+    },
+    {
+      "id": "quiz-orbit-2026-12-02-q2",
+      "type": "MCQ",
+      "subject": "Compiler Design",
+      "question": "GATE 2021 CS Set 1, Q5. Consider the statements: S₁: Every SLR(1) grammar is unambiguous, but some unambiguous grammars are not SLR(1). S₂: For any context-free grammar, there is a parser that takes at most O(n³) time to parse a string of length n. Which option is correct?",
+      "options": [
+        "(A) S₁ is true and S₂ is false",
+        "(B) S₁ is false and S₂ is true",
+        "(C) S₁ is true and S₂ is true",
+        "(D) S₁ is false and S₂ is false"
+      ],
+      "answer": "(C) S₁ is true and S₂ is true",
+      "explanation": "S₁ is true. An SLR(1) grammar is a deterministic LR grammar, and LR parsing produces a unique parse for each valid string, so the grammar is unambiguous. The reverse implication does not hold: some unambiguous grammars are not SLR(1). S₂ is also true. General context-free grammars can be parsed in O(n³) time using algorithms such as CYK (assuming the grammar is fixed). Hence both statements are true, option C. A is wrong because S₂ is not false; B is wrong because S₁ is not false; D says both are false, which is incorrect.",
+      "source": "PYQ",
+      "difficulty": "Moderate",
+      "year": "2021",
+      "session": "CS Set 1 · Q5 · official final answer key",
+      "bookmarked": false,
+      "createdAt": "2026-12-02T04:30:00.000Z",
+      "marks": 1,
+      "userResponse": "Both S₁ and S₂ are true",
+      "marksAwarded": 1
+    },
+    {
+      "id": "quiz-orbit-2026-12-02-q3",
+      "type": "MCQ",
+      "subject": "Discrete Mathematics",
+      "question": "GATE 2021 CS Set 1, Q7. Let p and q be propositions. S₁: (¬p ∧ (p ∨ q)) → q. S₂: q → (¬p ∧ (p ∨ q)). Which option correctly describes their tautology status?",
+      "options": [
+        "(A) Both S₁ and S₂ are tautologies",
+        "(B) S₁ is a tautology but S₂ is not a tautology",
+        "(C) S₁ is not a tautology but S₂ is a tautology",
+        "(D) Neither S₁ nor S₂ is a tautology"
+      ],
+      "answer": "(B) S₁ is a tautology but S₂ is not a tautology",
+      "explanation": "First simplify the repeated expression: ¬p ∧ (p ∨ q) = (¬p ∧ p) ∨ (¬p ∧ q) = false ∨ (¬p ∧ q) = ¬p ∧ q. Therefore S₁ becomes (¬p ∧ q) → q. Whenever its antecedent is true, q is already true, so the implication is true for every assignment: S₁ is a tautology. S₂ becomes q → (¬p ∧ q). Take p=true and q=true: the antecedent is true but ¬p ∧ q is false, so the implication is false. Thus S₂ is not a tautology. Option B is correct. A wrongly says S₂ is a tautology; C wrongly denies that S₁ is a tautology; D wrongly denies that S₁ is a tautology.",
+      "source": "PYQ",
+      "difficulty": "Moderate",
+      "year": "2021",
+      "session": "CS Set 1 · Q7 · official final answer key",
+      "bookmarked": false,
+      "createdAt": "2026-12-02T04:30:00.000Z",
+      "marks": 1,
+      "userResponse": "Neither S₁ nor S₂ is a tautology",
+      "marksAwarded": -0.3333333333
+    },
+    {
+      "id": "quiz-orbit-2026-12-02-q4",
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "question": "GATE 2021 CS Set 1, Q9. Consider the already sorted array [23, 32, 45, 69, 72, 73, 89, 97]. Which algorithm uses the least number of comparisons between array elements to sort it in ascending order?",
+      "options": [
+        "(A) Selection sort",
+        "(B) Mergesort",
+        "(C) Insertion sort",
+        "(D) Quicksort using the last element as pivot"
+      ],
+      "answer": "(C) Insertion sort",
+      "explanation": "The array is already in ascending order. In insertion sort, each element after the first is compared once with its predecessor; it is already in the correct position, so no shifting is needed. For 8 elements this is 8−1 = 7 comparisons. Selection sort always performs n(n−1)/2 = 28 comparisons. Quicksort with the last element as pivot repeatedly chooses the largest element on this sorted input, causing highly unbalanced partitions and 28 comparisons. Mergesort still performs Θ(n log n) comparisons, more than the 7 comparisons needed here. Therefore insertion sort, option C, is best. A and D take quadratic comparisons on this input; B takes more than the linear best-case insertion-sort count.",
+      "source": "PYQ",
+      "difficulty": "Easy",
+      "year": "2021",
+      "session": "CS Set 1 · Q9 · official final answer key",
+      "bookmarked": false,
+      "createdAt": "2026-12-02T04:30:00.000Z",
+      "marks": 1,
+      "userResponse": "Quicksort using the last element as pivot",
+      "marksAwarded": -0.3333333333
+    },
+    {
+      "id": "quiz-orbit-2026-12-02-q5",
+      "type": "MCQ",
+      "subject": "Data Structures",
+      "question": "GATE 2021 CS Set 1, Q10. A binary search tree T contains n distinct elements, where n ≥ 2. What is the worst-case time complexity of picking an element in T that is smaller than the maximum element of T?",
+      "options": [
+        "(A) Θ(n log n)",
+        "(B) Θ(n)",
+        "(C) Θ(log n)",
+        "(D) Θ(1)"
+      ],
+      "answer": "(D) Θ(1)",
+      "explanation": "We can choose a suitable node by inspecting only the root and, if needed, one child. If the root has a right child, the root is definitely smaller than a node in its right subtree, and therefore smaller than the maximum. If the root has no right child, it is the maximum node; because n ≥ 2, it must have a left child, which is smaller than the maximum. Thus a constant number of pointer checks is sufficient, regardless of tree shape. The worst-case time is Θ(1), option D. Options A, B and C all claim growth with n, but no traversal or search is needed.",
+      "source": "PYQ",
+      "difficulty": "Easy",
+      "year": "2021",
+      "session": "CS Set 1 · Q10 · official final answer key",
+      "bookmarked": false,
+      "createdAt": "2026-12-02T04:30:00.000Z",
+      "marks": 1,
+      "userResponse": "Θ(n log n)",
+      "marksAwarded": -0.3333333333
+    },
+    {
+      "id": "quiz-orbit-2026-12-02-q6",
+      "type": "MSQ",
+      "subject": "Theory of Computation",
+      "question": "GATE 2022 CS, Q23. Which of the following statements are TRUE? Select all applicable options.",
+      "options": [
+        "(A) Every subset of a recursively enumerable language is recursive.",
+        "(B) If a language L and its complement are both recursively enumerable, then L must be recursive.",
+        "(C) The complement of a context-free language must be recursive.",
+        "(D) If L₁ and L₂ are regular, then L₁ ∩ L₂ must be deterministic context-free."
+      ],
+      "answer": "(B), (C), (D)",
+      "explanation": "A is false: Σ* is recursively enumerable, but it has non-recursive subsets; therefore an arbitrary subset of an RE language need not be recursive. B is true: run recognizers for L and its complement in parallel on the input. Since every string belongs to one of them, one recognizer eventually accepts, so membership is decidable and L is recursive. C is true: every context-free language is decidable, and the complement of a decidable language is also decidable (swap accept and reject), hence recursive. D is true: regular languages are closed under intersection, so L₁ ∩ L₂ is regular; every regular language is also deterministic context-free. Correct set: B,C,D. Your selection A,B,D included the false statement A and missed C, so the MSQ is incorrect.",
+      "source": "PYQ",
+      "difficulty": "Moderate",
+      "year": "2022",
+      "session": "CS · Q23 · official final answer key",
+      "bookmarked": false,
+      "createdAt": "2026-12-02T04:30:00.000Z",
+      "marks": 1,
+      "userResponse": "A, B, D",
+      "marksAwarded": 0
+    },
+    {
+      "id": "quiz-orbit-2026-12-02-q7",
+      "type": "MSQ",
+      "subject": "Computer Organization and Architecture",
+      "question": "GATE 2022 CS, Q24. WB and WT are set-associative caches using LRU replacement; WB is write-back and WT is write-through. Which statements are FALSE? Select all applicable options.",
+      "options": [
+        "(A) Each cache block in WB and WT has a dirty bit.",
+        "(B) Every write hit in WB leads to a data transfer from cache to main memory.",
+        "(C) Eviction of a block from WT will not lead to data transfer from cache to main memory.",
+        "(D) A read miss in WB will never lead to eviction of a dirty block from WB."
+      ],
+      "answer": "(A), (B), (D)",
+      "explanation": "A is false: a dirty bit is needed in a write-back cache to record whether the cached block differs from main memory. A write-through cache updates main memory on every write, so it does not need a dirty bit for this purpose. B is false: on a write hit in a write-back cache, the cache is updated and main-memory write-back is deferred until the block is evicted (or another defined write-back event occurs). C is true: in a write-through cache, main memory is already up to date, so evicting a block does not require a write-back transfer. D is false: a read miss can choose a dirty block as the LRU victim; that block must be written back before replacement. Therefore the false statements are A, B and D. Your selection included C as well, so it contained one extra option and is incorrect.",
+      "source": "PYQ",
+      "difficulty": "Moderate",
+      "year": "2022",
+      "session": "CS · Q24 · official final answer key",
+      "bookmarked": false,
+      "createdAt": "2026-12-02T04:30:00.000Z",
+      "marks": 1,
+      "userResponse": "A, B, C, D (all four options)",
       "marksAwarded": 0
     }
   ]
