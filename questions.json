@@ -1,6 +1,6 @@
 {
   "format": "quiz-chatgpt-sync-v1",
-  "updatedAt": "2026-12-12T12:44:00+05:30",
+  "updatedAt": "2026-12-12T12:55:00+05:30",
   "questions": [
     {
       "id": "day3-attempt-q1",
@@ -517,14 +517,41 @@
       "difficulty": "Hard",
       "question": "Consider a B+ tree in which each node can hold at most four key values. A root-to-leaf path consists of A=(49,77,83,-), B=(7,19,33,44), and leaf C=(20*,22*,25*,26*). A pointer between keys k1 and k2 points to a subtree containing keys in [k1,k2). Whenever a leaf is created, its smallest key is copied up into its parent. A record with key 23 is inserted. Find the smallest key value in the parent of the leaf that contains 25* after insertion.",
       "correctAnswer": "33",
-      "explanation": "Insert 23 into the full leaf. The sorted leaf entries become 20*,22*,23*,25*,26*. Splitting the leaf creates two leaves; the new separator is copied into the parent. The parent therefore temporarily has five separator keys: 7,19,23,33,44, exceeding its four-key capacity. Splitting this internal node promotes the middle separator 23 to the root. The leaf containing 25* is in the right internal node, whose keys are 33 and 44; its smallest key is 33. This result assumes the standard split convention implied by the question.",
+      "explanation": "Beginner-friendly visual explanation:\n\nThink of a B+ tree as a directory. Internal nodes are signboards that guide searches; leaf nodes hold the data entries. Each node can hold at most four keys.\n\nInitially the leaf is [20*,22*,25*,26*]. Insert 23 in sorted order, giving [20*,22*,23*,25*,26*]. There are now five keys, so the leaf overflows. Split it into [20*,22*] and [23*,25*,26*]. The smallest key in the new right leaf, 23, is copied into the parent.\n\nThe parent was [7,19,33,44]. After copying 23 it becomes [7,19,23,33,44], which also has five keys and overflows. Split this internal node and promote its middle separator 23 to the root. The right internal node contains [33,44] and points to the leaf containing 25*. Therefore the smallest key in that leaf's parent is 33.\n\nVisual memory: leaf split = copy up the first key of the right leaf; internal split = promote the middle separator. Always follow the question's stated split convention.\n\nConcept check: If a leaf can hold at most 3 keys and currently contains [10,20,30], inserting 25 creates [10,20,25,30], i.e. four keys. It DOES overflow.",
       "userAnswer": "NA (not attempted)",
       "marksAwarded": 0,
       "source": "Claimed GATE 2025 CS2 Q57; exact provenance/session not independently revalidated in this sync",
       "pyqYear": 2025,
       "session": "CS2 (afternoon, as previously labelled; independently unverified)",
       "status": "skipped",
-      "timestamp": "2026-12-12"
+      "timestamp": "2026-12-12",
+      "learningNotes": {
+        "analogy": "A B+ tree is like a directory: internal nodes are signboards; leaves hold data entries.",
+        "process": [
+          "Insert in sorted order.",
+          "If a leaf exceeds capacity, split it into two leaves.",
+          "Copy the smallest key of the new right leaf into the parent.",
+          "If an internal node exceeds capacity, split it and promote the middle separator.",
+          "Follow the branch containing the target leaf."
+        ],
+        "keyRules": [
+          "Leaf split: copy up the first key in the new right leaf.",
+          "Internal split: promote the middle separator."
+        ],
+        "visualSequence": [
+          "[20*,22*,25*,26*]",
+          "insert 23 → [20*,22*,23*,25*,26*]",
+          "split → [20*,22*] | [23*,25*,26*]",
+          "parent [7,19,23,33,44] overflows",
+          "promote 23; right internal node [33,44]"
+        ],
+        "commonMistake": "Do not confuse copying a leaf separator with promoting an internal-node separator.",
+        "relatedConceptCheck": {
+          "question": "A leaf can hold at most 3 keys and currently contains [10,20,30]. Insert 25. Does it overflow?",
+          "correctAnswer": "Yes",
+          "explanation": "The resulting leaf has four keys [10,20,25,30], exceeding capacity 3."
+        }
+      }
     },
     {
       "id": "nat-2026-12-12-q2",
@@ -536,14 +563,34 @@
       "difficulty": "Medium",
       "question": "A point X is chosen uniformly at random from (0,1), dividing the unit interval into two subintervals. Find the expected length of the subinterval that contains the fixed point 0.4. Round to two decimal places.",
       "correctAnswer": "0.74",
-      "explanation": "Let X be the random cut point. If X<0.4, the fixed point 0.4 lies in the right interval, whose length is 1-X. If X>0.4, it lies in the left interval, whose length is X. Since X is uniform on (0,1), the expectation is integral from 0 to 0.4 of (1-x) dx plus integral from 0.4 to 1 of x dx. The first integral is 0.32 and the second is 0.42, giving 0.74.",
+      "explanation": "Beginner-friendly rope analogy:\n\nImagine a rope of total length 1, marked from 0 to 1. The fixed target point is at 0.4. Choose a random cut position X.\n\nIf X is before 0.4, the target lies in the right-hand piece, whose length is 1-X. Example: X=0.2 gives length 0.8.\n\nIf X is after 0.4, the target lies in the left-hand piece, whose length is X. Example: X=0.7 gives length 0.7.\n\nTherefore L(X)=1-X for 0<X<0.4, and L(X)=X for 0.4<X<1. Since X is uniform on (0,1), its density is 1. The expected length is the integral of L(X) over the interval:\n\nE[L]=∫₀⁰·⁴(1−x)dx + ∫₀·⁴¹ x dx\n= [x−x²/2]₀⁰·⁴ + [x²/2]₀·⁴¹\n= (0.4−0.08)+(0.5−0.08)\n=0.32+0.42=0.74.\n\nMeaning of expectation: the long-run average length if the random-cut experiment is repeated many times. We split the integral because the formula for the piece containing 0.4 changes depending on which side of 0.4 the cut falls.\n\nConcept check: If X=0.8, then X>0.4, so the target is in the left piece and its length is X=0.8.",
       "userAnswer": "NA (not attempted)",
       "marksAwarded": 0,
       "source": "Claimed GATE 2025 CS2 Q65; exact provenance/session not independently revalidated in this sync",
       "pyqYear": 2025,
       "session": "CS2 (afternoon, as previously labelled; independently unverified)",
       "status": "skipped",
-      "timestamp": "2026-12-12"
+      "timestamp": "2026-12-12",
+      "learningNotes": {
+        "analogy": "Imagine a one-metre rope with a fixed mark at 0.4 and make one random cut at X.",
+        "pieceLengthCases": [
+          "If X<0.4, the target is in the right piece: length=1−X.",
+          "If X>0.4, the target is in the left piece: length=X."
+        ],
+        "expectationRule": "Expected value is the long-run average. For a continuous random variable, E[L]=∫L(x)f(x)dx.",
+        "uniformDensity": "For X uniform on (0,1), f(x)=1.",
+        "calculation": [
+          "∫₀⁰·⁴(1−x)dx = 0.32",
+          "∫₀·⁴¹ x dx = 0.42",
+          "Total expected length = 0.32+0.42 = 0.74"
+        ],
+        "commonMistake": "Do not use one length formula over the whole interval; split at the fixed target point 0.4.",
+        "relatedConceptCheck": {
+          "question": "If the random cut is at X=0.8, which formula gives the length of the piece containing 0.4?",
+          "correctAnswer": "X",
+          "explanation": "Since 0.8>0.4, the target lies in the left piece, whose length is X."
+        }
+      }
     }
   ]
 }
