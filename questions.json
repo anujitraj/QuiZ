@@ -1,6 +1,6 @@
 {
   "format": "quiz-chatgpt-sync-v1",
-  "updatedAt": "2026-12-12T12:55:00+05:30",
+  "updatedAt": "2026-12-12T15:44:00+05:30",
   "questions": [
     {
       "id": "day3-attempt-q1",
@@ -591,6 +591,141 @@
           "explanation": "Since 0.8>0.4, the target lies in the left piece, whose length is X."
         }
       }
+    },
+    {
+      "id": "quiz-orbit-2026-12-12-q1",
+      "date": "2026-12-12",
+      "type": "MCQ",
+      "subject": "Operating Systems",
+      "topic": "Counting semaphores and process synchronization",
+      "difficulty": "Medium",
+      "question": "A counting semaphore S is initialized to 3. Five processes each execute wait(S) before entering the same critical section. What is the maximum number of processes that can be inside the critical section simultaneously?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": "3",
+      "explanation": "A counting semaphore initialized to 3 represents three available permits. Each successful wait operation consumes one permit. The first three processes can acquire the permits; the remaining two must wait until a permit is released. Therefore, at most three processes can enter simultaneously.",
+      "optionExplanations": {
+        "A": "A maximum of one would correspond to a single available permit, not three.",
+        "B": "Two processes would leave one of the three permits unused; a third process can also enter.",
+        "C": "Three processes can each acquire one of the three permits. No fourth process can enter until a permit is released.",
+        "D": "Five processes cannot enter together because only three permits are available."
+      },
+      "source": "Practice",
+      "year": "",
+      "session": "2026-12-12 Quiz Orbit · GATE-style practice; not claimed as a verified PYQ",
+      "marks": 1
+    },
+    {
+      "id": "quiz-orbit-2026-12-12-q2",
+      "date": "2026-12-12",
+      "type": "MCQ",
+      "subject": "Database Management Systems",
+      "topic": "Functional dependencies and candidate keys",
+      "difficulty": "Medium",
+      "question": "For a relation R(A,B,C), the functional dependencies are A → B and B → C. Which is a candidate key of R?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "BC"
+      ],
+      "answer": "A",
+      "explanation": "Find the closure of A. Start with A⁺={A}. From A→B, add B. From B→C, add C. Thus A⁺={A,B,C}, so A determines every attribute and is a superkey. Since A is a single attribute, it has no proper non-empty subset, so it is minimal and therefore a candidate key.",
+      "optionExplanations": {
+        "A": "A⁺={A,B,C}; it determines the whole relation and is minimal, so it is a candidate key.",
+        "B": "B⁺={B,C}; it cannot determine A, so B is not a superkey.",
+        "C": "C⁺={C}; it cannot determine A or B.",
+        "BC": "(BC)⁺={B,C}; neither dependency derives A, so BC is not a superkey."
+      },
+      "source": "Practice",
+      "year": "",
+      "session": "2026-12-12 Quiz Orbit · GATE-style practice; not claimed as a verified PYQ",
+      "marks": 1
+    },
+    {
+      "id": "quiz-orbit-2026-12-12-q3",
+      "date": "2026-12-12",
+      "type": "MCQ",
+      "subject": "Computer Networks",
+      "topic": "TCP flow control and congestion control windows",
+      "difficulty": "Medium",
+      "question": "A TCP sender has congestion window cwnd = 16 KB and receiver-advertised window rwnd = 12 KB. Ignoring other limits, what is the maximum amount of unacknowledged data the sender may have in flight?",
+      "options": [
+        "4 KB",
+        "12 KB",
+        "16 KB",
+        "28 KB"
+      ],
+      "answer": "12 KB",
+      "explanation": "The sender must obey both the network congestion limit and the receiver's buffer limit. Therefore, the effective sending window is min(cwnd,rwnd)=min(16 KB,12 KB)=12 KB. This is the maximum amount of unacknowledged data that may be in flight under the stated assumptions.",
+      "optionExplanations": {
+        "4 KB": "This is the difference between the windows, not the permitted sending window.",
+        "12 KB": "The smaller of the two limits is 12 KB, so this is the effective window.",
+        "16 KB": "The receiver advertises room for only 12 KB, so sending 16 KB would exceed rwnd.",
+        "28 KB": "Adding the two windows is incorrect; both constraints apply simultaneously."
+      },
+      "source": "Practice",
+      "year": "",
+      "session": "2026-12-12 Quiz Orbit · GATE-style practice; not claimed as a verified PYQ",
+      "marks": 1
+    },
+    {
+      "id": "quiz-orbit-2026-12-12-q4",
+      "date": "2026-12-12",
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "topic": "Bottom-up heap construction complexity",
+      "difficulty": "Medium",
+      "question": "What is the worst-case time complexity of constructing a binary heap from an array of n elements using the bottom-up heapify method?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": "O(n)",
+      "explanation": "Bottom-up construction starts heapifying at the last internal node and moves towards the root. Most nodes are near the leaves and require little or no sift-down work; only a small number of nodes near the root can move through many levels. Summing the work over all nodes gives O(n), not O(n log n). Repeatedly inserting n elements is a different method and takes O(n log n).",
+      "optionExplanations": {
+        "O(1)": "The algorithm must process the input array, so constant time cannot build a heap for arbitrary n.",
+        "O(log n)": "This is the cost of one sift-up or sift-down in the worst case, not the total construction cost.",
+        "O(n)": "The aggregate work across all nodes in bottom-up heap construction is linear.",
+        "O(n log n)": "This is the bound for inserting n elements one at a time; bottom-up heapify is more efficient."
+      },
+      "source": "Practice",
+      "year": "",
+      "session": "2026-12-12 Quiz Orbit · GATE-style practice; not claimed as a verified PYQ",
+      "marks": 1
+    },
+    {
+      "id": "quiz-orbit-2026-12-12-q5",
+      "date": "2026-12-12",
+      "type": "MCQ",
+      "subject": "Theory of Computation",
+      "topic": "Language described by a regular expression",
+      "difficulty": "Medium",
+      "question": "Which statement correctly describes the language represented by the regular expression (0 + 1)*01 over the alphabet {0,1}?",
+      "options": [
+        "All binary strings that start with 01",
+        "All binary strings that end with 01",
+        "All binary strings containing exactly one 0 and one 1",
+        "All binary strings whose length is exactly 2"
+      ],
+      "answer": "All binary strings that end with 01",
+      "explanation": "The part (0+1)* can generate any binary prefix, including the empty string. The final concatenated 01 must then appear at the end of every generated string. Hence the language contains exactly the binary strings ending in 01, such as 01, 001, 101 and 1101.",
+      "optionExplanations": {
+        "All binary strings that start with 01": "The arbitrary prefix comes before the final 01, so the expression does not require the string to start with 01.",
+        "All binary strings that end with 01": "The arbitrary prefix is followed by the mandatory suffix 01, so every generated string ends with 01.",
+        "All binary strings containing exactly one 0 and one 1": "The prefix may contain any number of zeros and ones, so the total counts are unrestricted.",
+        "All binary strings whose length is exactly 2": "The prefix may be empty or have any finite length, so strings can be longer than two symbols."
+      },
+      "source": "Practice",
+      "year": "",
+      "session": "2026-12-12 Quiz Orbit · GATE-style practice; not claimed as a verified PYQ",
+      "marks": 1
     }
   ]
 }
