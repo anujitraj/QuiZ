@@ -1,6 +1,6 @@
 {
   "format": "quiz-chatgpt-sync-v1",
-  "updatedAt": "2026-12-03T04:30:00.000Z",
+  "updatedAt": "2026-12-12T12:44:00+05:30",
   "questions": [
     {
       "id": "day3-attempt-q1",
@@ -506,6 +506,44 @@
       "marks": 1,
       "userResponse": "The inverse of every A is A itself; Every element has an inverse, but H is not a group",
       "marksAwarded": 0
+    },
+    {
+      "id": "nat-2026-12-12-q1",
+      "date": "2026-12-12",
+      "subject": "Database Management Systems",
+      "topic": "B+ tree insertion and node splitting",
+      "type": "NAT",
+      "marks": 2,
+      "difficulty": "Hard",
+      "question": "Consider a B+ tree in which each node can hold at most four key values. A root-to-leaf path consists of A=(49,77,83,-), B=(7,19,33,44), and leaf C=(20*,22*,25*,26*). A pointer between keys k1 and k2 points to a subtree containing keys in [k1,k2). Whenever a leaf is created, its smallest key is copied up into its parent. A record with key 23 is inserted. Find the smallest key value in the parent of the leaf that contains 25* after insertion.",
+      "correctAnswer": "33",
+      "explanation": "Insert 23 into the full leaf. The sorted leaf entries become 20*,22*,23*,25*,26*. Splitting the leaf creates two leaves; the new separator is copied into the parent. The parent therefore temporarily has five separator keys: 7,19,23,33,44, exceeding its four-key capacity. Splitting this internal node promotes the middle separator 23 to the root. The leaf containing 25* is in the right internal node, whose keys are 33 and 44; its smallest key is 33. This result assumes the standard split convention implied by the question.",
+      "userAnswer": "NA (not attempted)",
+      "marksAwarded": 0,
+      "source": "Claimed GATE 2025 CS2 Q57; exact provenance/session not independently revalidated in this sync",
+      "pyqYear": 2025,
+      "session": "CS2 (afternoon, as previously labelled; independently unverified)",
+      "status": "skipped",
+      "timestamp": "2026-12-12"
+    },
+    {
+      "id": "nat-2026-12-12-q2",
+      "date": "2026-12-12",
+      "subject": "Engineering Mathematics",
+      "topic": "Probability and expectation",
+      "type": "NAT",
+      "marks": 2,
+      "difficulty": "Medium",
+      "question": "A point X is chosen uniformly at random from (0,1), dividing the unit interval into two subintervals. Find the expected length of the subinterval that contains the fixed point 0.4. Round to two decimal places.",
+      "correctAnswer": "0.74",
+      "explanation": "Let X be the random cut point. If X<0.4, the fixed point 0.4 lies in the right interval, whose length is 1-X. If X>0.4, it lies in the left interval, whose length is X. Since X is uniform on (0,1), the expectation is integral from 0 to 0.4 of (1-x) dx plus integral from 0.4 to 1 of x dx. The first integral is 0.32 and the second is 0.42, giving 0.74.",
+      "userAnswer": "NA (not attempted)",
+      "marksAwarded": 0,
+      "source": "Claimed GATE 2025 CS2 Q65; exact provenance/session not independently revalidated in this sync",
+      "pyqYear": 2025,
+      "session": "CS2 (afternoon, as previously labelled; independently unverified)",
+      "status": "skipped",
+      "timestamp": "2026-12-12"
     }
   ]
 }
