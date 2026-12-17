@@ -187,7 +187,17 @@ document.getElementById('authForm').onsubmit=async e=>{
  else document.getElementById('authMessage').textContent='Account created. Sign in with your username and password. If confirmation is still required, disable email confirmations in Supabase Authentication settings first.';
 };
 document.getElementById('signOutBtn').onclick=async()=>{await supabaseClient.auth.signOut();currentUser=null;await refreshAuth();closeAuth();toast('Signed out')};
-function cloudRow(q){if(!q.id||!/^\w{8}-/.test(q.id))q.id=crypto.randomUUID();return {id:q.id,user_id:currentUser.id,question_type:q.type,subject:q.subject||'Other',question_text:q.question,options:q.options||[],correct_answer:q.answer,explanation:q.explanation||'',source:q.source||'Practice',difficulty:q.difficulty||'Medium',gate_year:q.year||null,session_reference:q.session||null,is_bookmarked:!!q.bookmarked,created_at:q.createdAt||new Date().toISOString(),updated_at:new Date().toISOString()}}
+function cloudRow(q){
+  if(!q.id||!/^\\w{8}-/.test(q.id))q.id=crypto.randomUUID();
+  const rawAnswer=q.answer??q.correctAnswer??q.correct_answer??q.correctValues??q.correct_values??'';
+  const correctAnswer=Array.isArray(rawAnswer)?rawAnswer.join(', '):String(rawAnswer).trim();
+  if(!correctAnswer)throw new Error('Question "'+(q.question||q.id||'unknown')+'" has no correct answer. Fix or remove it before cloud sync.');
+  const rawType=String(q.type||q.question_type||'MCQ').toUpperCase();
+  const questionType=({MCQ:'MCQ',SINGLE_SELECT:'MCQ',MSQ:'MSQ',MULTI_SELECT:'MSQ',NAT:'NAT'})[rawType];
+  if(!questionType)throw new Error('Question "'+(q.question||q.id||'unknown')+'" has unsupported type: '+rawType);
+  const rawSource=String(q.source||'Practice');
+  return {id:q.id,user_id:currentUser.id,question_type:questionType,subject:q.subject||'Other',question_text:q.question||q.question_text,options:q.options||[],correct_answer:correctAnswer,explanation:q.explanation||q.solution||'',source:rawSource.toLowerCase().includes('pyq')?'PYQ':'Practice',difficulty:q.difficulty||'Medium',gate_year:q.year!=null?String(q.year):(q.gate_year!=null?String(q.gate_year):null),session_reference:q.session||q.session_reference||null,is_bookmarked:!!q.bookmarked||!!q.is_bookmarked,created_at:q.createdAt||q.created_at||new Date().toISOString(),updated_at:new Date().toISOString()}
+}
 function localRow(r){return {id:r.id,type:r.question_type,subject:r.subject,question:r.question_text,options:r.options||[],answer:r.correct_answer,explanation:r.explanation||'',source:r.source,difficulty:r.difficulty,year:r.gate_year||'',session:r.session_reference||'',bookmarked:!!r.is_bookmarked,createdAt:r.created_at}}
 async function cloudSync(){
  if(!currentUser){openAuth();return}const b=document.getElementById('cloudSyncBtn');b.disabled=true;b.textContent='Syncing…';
