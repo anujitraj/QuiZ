@@ -751,10 +751,7 @@
         "D": "Every reference is not a fault; the second 1 and later 2 are hits."
       },
       "source": "Practice",
-      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
-      "userResponse": "5",
-      "marksAwarded": 1,
-      "status": "correct"
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ"
     },
     {
       "id": "quiz-orbit-2026-12-17-q2",
@@ -780,10 +777,7 @@
         "D": "Correct. W1(X) before R2(X) gives T1 → T2, while W2(Y) before R1(Y) gives T2 → T1; together they form a cycle."
       },
       "source": "Practice",
-      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
-      "userResponse": "No, its precedence graph contains a cycle",
-      "marksAwarded": 1,
-      "status": "correct"
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ"
     },
     {
       "id": "quiz-orbit-2026-12-17-q3",
@@ -809,10 +803,7 @@
         "D": "This is the next block's network address; 77 is below 96."
       },
       "source": "Practice",
-      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
-      "userResponse": "192.168.10.96",
-      "marksAwarded": 0,
-      "status": "incorrect"
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ"
     },
     {
       "id": "quiz-orbit-2026-12-17-q4",
@@ -838,10 +829,7 @@
         "D": "Too large; the recurrence splits into two half-size subproblems and the Master Theorem gives a lower order."
       },
       "source": "Practice",
-      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
-      "userResponse": "Θ(n)",
-      "marksAwarded": 0,
-      "status": "incorrect"
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ"
     },
     {
       "id": "quiz-orbit-2026-12-17-q5",
@@ -867,10 +855,7 @@
         "D": "Sixteen counts all functions, including the two that are not onto."
       },
       "source": "Practice",
-      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
-      "userResponse": "8",
-      "marksAwarded": 0,
-      "status": "incorrect"
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ"
     },
     {
       "id": "quiz-orbit-2026-12-17-q6",
@@ -896,10 +881,7 @@
         "D": "True. 32 − 6 set-index bits − 6 block-offset bits = 20 tag bits."
       },
       "source": "Practice",
-      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
-      "userResponse": "Selected all four statements",
-      "marksAwarded": 0,
-      "status": "incorrect"
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ"
     },
     {
       "id": "quiz-orbit-2026-12-17-q7",
@@ -925,10 +907,7 @@
         "D": "True. A grammar can generate zero or more concatenated words from the CFL, so Kleene star preserves context-freeness."
       },
       "source": "Practice",
-      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
-      "userResponse": "Selected union and intersection",
-      "marksAwarded": 0,
-      "status": "incorrect"
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ"
     }
   ]
 }
