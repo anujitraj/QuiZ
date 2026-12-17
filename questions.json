@@ -726,6 +726,209 @@
       "year": "",
       "session": "2026-12-12 Quiz Orbit · GATE-style practice; not claimed as a verified PYQ",
       "marks": 1
+    },
+    {
+      "id": "quiz-orbit-2026-12-17-q1",
+      "date": "2026-12-17",
+      "type": "MCQ",
+      "subject": "Operating Systems",
+      "topic": "FIFO page replacement",
+      "difficulty": "Medium",
+      "marks": 1,
+      "question": "A FIFO page replacement algorithm uses 3 page frames. The reference string is 1, 2, 3, 1, 4, 2, 5. How many page faults occur?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": "5",
+      "explanation": "A page fault happens when the requested page is not currently in memory. FIFO means First In, First Out: when memory is full, remove the page that entered earliest.\n\nTrace the references:\n\n1) Request 1: memory [1, –, –] → fault 1.\n2) Request 2: memory [1, 2, –] → fault 2.\n3) Request 3: memory [1, 2, 3] → fault 3. The frames are now full. FIFO order is 1, then 2, then 3.\n4) Request 1: page 1 is already present → hit. FIFO order does not change.\n5) Request 4: remove the oldest page, 1. Memory becomes [4, 2, 3] → fault 4.\n6) Request 2: page 2 is present → hit.\n7) Request 5: the oldest remaining page is 2. Replace it with 5 → fault 5.\n\nFaults occurred for 1, 2, 3, 4 and 5. Total = 5. Remember: FIFO replaces by arrival age, not by how recently a page was used.",
+      "optionExplanations": {
+        "A": "Four misses one of the five page loads that are not already resident.",
+        "B": "Correct. The misses are on references 1, 2, 3, 4 and 5; the repeated 1 and 2 are hits.",
+        "C": "Counts one of the hits as a fault. A reference to a page already in a frame is a hit.",
+        "D": "Every reference is not a fault; the second 1 and later 2 are hits."
+      },
+      "source": "Practice",
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
+      "userResponse": "5",
+      "marksAwarded": 1,
+      "status": "correct"
+    },
+    {
+      "id": "quiz-orbit-2026-12-17-q2",
+      "date": "2026-12-17",
+      "type": "MCQ",
+      "subject": "Database Management Systems",
+      "topic": "Conflict serializability and precedence graph",
+      "difficulty": "Hard",
+      "marks": 1,
+      "question": "Consider the schedule S: R1(X), W1(X), R2(X), W2(Y), R1(Y), W1(Y). Is S conflict-serializable?",
+      "options": [
+        "Yes, equivalent to T1 → T2",
+        "Yes, equivalent to T2 → T1",
+        "Yes, equivalent to either serial order",
+        "No, its precedence graph contains a cycle"
+      ],
+      "answer": "No, its precedence graph contains a cycle",
+      "explanation": "A schedule is conflict-serializable if its precedence (serialization) graph has no directed cycle.\n\nStep 1: Create one node for each transaction: T1 and T2.\nStep 2: Look for conflicting operations on the same data item. A conflict means different transactions access the same item and at least one access is a write.\n\nFor X: W1(X) occurs before R2(X). This is a write-read conflict, so draw T1 → T2.\n\nFor Y: W2(Y) occurs before R1(Y). This is also a write-read conflict, so draw T2 → T1.\n\nStep 3: Inspect the graph:\nT1 → T2 → T1\n\nThis is a directed cycle. A cycle means there is no serial ordering that preserves all conflict orderings. Therefore, the schedule is NOT conflict-serializable.\n\nQuick exam rule: construct the graph; acyclic means conflict-serializable, cyclic means not conflict-serializable.",
+      "optionExplanations": {
+        "A": "The edge T2 → T1 contradicts this proposed order.",
+        "B": "The edge T1 → T2 contradicts this proposed order.",
+        "C": "The two opposite edges cannot both be satisfied by either serial order.",
+        "D": "Correct. W1(X) before R2(X) gives T1 → T2, while W2(Y) before R1(Y) gives T2 → T1; together they form a cycle."
+      },
+      "source": "Practice",
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
+      "userResponse": "No, its precedence graph contains a cycle",
+      "marksAwarded": 1,
+      "status": "correct"
+    },
+    {
+      "id": "quiz-orbit-2026-12-17-q3",
+      "date": "2026-12-17",
+      "type": "MCQ",
+      "subject": "Computer Networks",
+      "topic": "IPv4 subnetting and network address",
+      "difficulty": "Medium",
+      "marks": 1,
+      "question": "An IPv4 host has address 192.168.10.77/27. What is the network address of its subnet?",
+      "options": [
+        "192.168.10.0",
+        "192.168.10.32",
+        "192.168.10.64",
+        "192.168.10.96"
+      ],
+      "answer": "192.168.10.64",
+      "explanation": "The /27 means 27 bits are for the network and 5 bits are left for host addresses. In the last octet, 5 host bits give 2^5 = 32 addresses per subnet.\n\nSo subnet network boundaries in the last octet are 0, 32, 64, 96, 128, 160, 192 and 224.\n\nNow locate 77. The block starting at 64 covers 64 through 95. Since 77 lies in that range, the network address is 192.168.10.64.\n\nAlternative method: /27 mask is 255.255.255.224. Block size = 256 − 224 = 32. The greatest multiple of 32 not greater than 77 is 64.\n\nYour answer 192.168.10.96 is the NEXT subnet boundary; it is not the network containing host 77.",
+      "optionExplanations": {
+        "A": "This is the /24 network boundary, not the /27 subnet containing 77.",
+        "B": "The 32–63 block does not contain 77.",
+        "C": "Correct. The 64–95 block contains 77.",
+        "D": "This is the next block's network address; 77 is below 96."
+      },
+      "source": "Practice",
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
+      "userResponse": "192.168.10.96",
+      "marksAwarded": 0,
+      "status": "incorrect"
+    },
+    {
+      "id": "quiz-orbit-2026-12-17-q4",
+      "date": "2026-12-17",
+      "type": "MCQ",
+      "subject": "Algorithms",
+      "topic": "Master Theorem and recurrence relations",
+      "difficulty": "Hard",
+      "marks": 1,
+      "question": "For the recurrence T(n) = 2T(n/2) + n log n, with T(1) = Θ(1), what is the asymptotic time complexity?",
+      "options": [
+        "Θ(n)",
+        "Θ(n log n)",
+        "Θ(n log² n)",
+        "Θ(n²)"
+      ],
+      "answer": "Θ(n log² n)",
+      "explanation": "Use the Master Theorem for T(n)=aT(n/b)+f(n).\n\nHere a=2, b=2, and f(n)=n log n.\n\nStep 1: Calculate the comparison term:\nn^(log_b a) = n^(log₂2) = n.\n\nStep 2: Compare f(n) with this term. We have f(n)=n log n, which is n^(log_b a) multiplied by log n. This is the equal-power case with an extra logarithmic factor.\n\nStep 3: Master Theorem case 2 says that if f(n)=Θ(n^(log_b a) log^k n), then T(n)=Θ(n^(log_b a) log^(k+1)n).\n\nHere k=1, so T(n)=Θ(n log² n).\n\nIntuition: each recursion level contributes about n log n work, and there are Θ(log n) levels. Multiplying gives Θ(n log n × log n)=Θ(n log² n).\n\nYour answer Θ(n) ignores the work across all recursion levels; Θ(n log n) misses the extra logarithmic factor.",
+      "optionExplanations": {
+        "A": "Too small: it ignores the logarithmic work accumulated over recursion levels.",
+        "B": "This misses one logarithmic factor; there are Θ(log n) levels, each contributing Θ(n log n).",
+        "C": "Correct. The per-level work is Θ(n log n) over Θ(log n) levels, giving Θ(n log² n).",
+        "D": "Too large; the recurrence splits into two half-size subproblems and the Master Theorem gives a lower order."
+      },
+      "source": "Practice",
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
+      "userResponse": "Θ(n)",
+      "marksAwarded": 0,
+      "status": "incorrect"
+    },
+    {
+      "id": "quiz-orbit-2026-12-17-q5",
+      "date": "2026-12-17",
+      "type": "MCQ",
+      "subject": "Discrete Mathematics",
+      "topic": "Onto functions and inclusion-exclusion",
+      "difficulty": "Medium",
+      "marks": 1,
+      "question": "Let A and B be finite sets with |A| = 4 and |B| = 2. How many onto functions exist from A to B?",
+      "options": [
+        "8",
+        "12",
+        "14",
+        "16"
+      ],
+      "answer": "14",
+      "explanation": "An onto (surjective) function must use EVERY element of the codomain B at least once.\n\nStep 1: Count all functions from A to B. Each of the 4 elements of A can map to either of the 2 elements of B. Therefore total functions = 2×2×2×2 = 2^4 = 16.\n\nStep 2: Remove the functions that are NOT onto. A function is not onto here only if all four elements of A map to the first element of B, or all four map to the second element of B. There are exactly 2 such constant functions.\n\nStep 3: Onto functions = 16 − 2 = 14.\n\nA useful general formula for onto functions from an m-element set to an n-element set is inclusion-exclusion: sum from j=0 to n of (−1)^j C(n,j)(n−j)^m. For this small case, subtracting the two constant functions is easiest.\n\nYour answer 8 is not the onto count; it undercounts the assignments that use both codomain elements.",
+      "optionExplanations": {
+        "A": "Eight is not the count of all assignments that use both codomain elements; there are 14.",
+        "B": "Twelve omits two valid onto assignments.",
+        "C": "Correct. Of 16 total functions, remove the two constant functions: 16 − 2 = 14.",
+        "D": "Sixteen counts all functions, including the two that are not onto."
+      },
+      "source": "Practice",
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
+      "userResponse": "8",
+      "marksAwarded": 0,
+      "status": "incorrect"
+    },
+    {
+      "id": "quiz-orbit-2026-12-17-q6",
+      "date": "2026-12-17",
+      "type": "MSQ",
+      "subject": "Computer Organization and Architecture",
+      "topic": "Cache organization and address fields",
+      "difficulty": "Medium-Hard",
+      "marks": 1,
+      "question": "A byte-addressable system has a 32-bit address and a 16 KB cache. The cache is 4-way set associative, and each block contains 64 bytes. Select all correct statements.",
+      "options": [
+        "The block offset field uses 6 bits.",
+        "The cache contains 128 cache lines.",
+        "The cache contains 64 sets.",
+        "The tag field uses 20 bits."
+      ],
+      "answer": "The block offset field uses 6 bits; The cache contains 64 sets; The tag field uses 20 bits.",
+      "explanation": "We need to split the 32-bit address into tag, set index and block offset.\n\nStep 1: Find the number of cache lines. Cache size = 16 KB = 16×1024 = 16384 bytes. Each line holds 64 bytes. Number of lines = 16384/64 = 256.\n\nStep 2: Find the number of sets. A 4-way set-associative cache has 4 lines per set. Sets = 256/4 = 64.\n\nStep 3: Find block offset bits. Each block contains 64 bytes = 2^6 bytes, so 6 bits select the byte within a block.\n\nStep 4: Find set index bits. There are 64 sets = 2^6, so 6 bits select the set.\n\nStep 5: Find tag bits. Total address bits = 32. Tag bits = 32 − 6 index bits − 6 offset bits = 20.\n\nTherefore the correct statements are: offset 6 bits, 64 sets, and tag 20 bits. The cache has 256 lines, not 128.\n\nMemory aid: address = [ tag | set index | block offset ].",
+      "optionExplanations": {
+        "A": "True. 64 bytes per block requires log₂64 = 6 offset bits.",
+        "B": "False. 16,384 bytes divided by 64 bytes per line gives 256 lines.",
+        "C": "True. 256 lines divided by 4 lines per set gives 64 sets.",
+        "D": "True. 32 − 6 set-index bits − 6 block-offset bits = 20 tag bits."
+      },
+      "source": "Practice",
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
+      "userResponse": "Selected all four statements",
+      "marksAwarded": 0,
+      "status": "incorrect"
+    },
+    {
+      "id": "quiz-orbit-2026-12-17-q7",
+      "date": "2026-12-17",
+      "type": "MSQ",
+      "subject": "Theory of Computation",
+      "topic": "Closure properties of context-free languages",
+      "difficulty": "Medium-Hard",
+      "marks": 1,
+      "question": "Which of the following closure properties hold for the class of context-free languages (CFLs)? Select all applicable options.",
+      "options": [
+        "Closed under union",
+        "Closed under intersection of two CFLs",
+        "Closed under concatenation",
+        "Closed under Kleene star"
+      ],
+      "answer": "Closed under union; Closed under concatenation; Closed under Kleene star",
+      "explanation": "A class of languages is closed under an operation if applying that operation to languages in the class always produces another language in the same class.\n\nUnion: CFLs ARE closed under union. A grammar can choose to generate a string from either grammar. If L1 and L2 are CFLs, L1 ∪ L2 is also a CFL.\n\nConcatenation: CFLs ARE closed under concatenation. A grammar can first generate a string from L1 and then one from L2. Thus L1L2 is a CFL.\n\nKleene star: CFLs ARE closed under star. A grammar can generate zero or more strings from L, including the empty string. Thus L* is a CFL.\n\nIntersection: CFLs are NOT closed under intersection in general. A standard counterexample uses L1={a^i b^i c^j | i,j≥0} and L2={a^i b^j c^j | i,j≥0}. Each is context-free, but their intersection is {a^n b^n c^n | n≥0}, which is not context-free.\n\nSo the correct choices are union, concatenation and Kleene star. Important nuance: CFLs ARE closed under intersection with a regular language, but NOT under intersection of two arbitrary CFLs.",
+      "optionExplanations": {
+        "A": "True. A grammar can choose between derivations for either CFL, so union remains context-free.",
+        "B": "False in general. The intersection of two CFLs can be {a^n b^n c^n}, which is not context-free.",
+        "C": "True. A grammar can generate a word from the first CFL followed by a word from the second.",
+        "D": "True. A grammar can generate zero or more concatenated words from the CFL, so Kleene star preserves context-freeness."
+      },
+      "source": "Practice",
+      "session": "2026-12-17 Quiz Orbit; reconstructed practice set, not a verified PYQ",
+      "userResponse": "Selected union and intersection",
+      "marksAwarded": 0,
+      "status": "incorrect"
     }
   ]
 }
